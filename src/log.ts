@@ -9,7 +9,7 @@ import { createAuditLog } from 'mcp-server-kit';
 // vault_batch_frontmatter_update's per-note property map, whose values are frontmatter content;
 // redacting the whole map keeps the sibling `path` visible while no value reaches disk. `find` and
 // `replace` also cover each pair in vault_edit's `edits` list.
-const REDACTED_FIELDS = ['content', 'value', 'template', 'find', 'replace', 'fields'];
+const REDACTED_FIELDS = ['content', 'value', 'template', 'find', 'replace', 'fields', 'variable_overrides', 'slot_overrides'];
 
 function loggingEnabled(): boolean {
   const v = process.env.LOG_ENABLED?.trim().toLowerCase();
