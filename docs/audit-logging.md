@@ -28,6 +28,8 @@ The `error` field records the message returned with an `isError` result, includi
 
 Argument strings longer than 80 characters become `<str:Nchars>`. The `content`, `value`, `template`, `find`, and `replace` fields always become `<redacted:Nchars>`, regardless of length.
 
+The logger redacts the entire `variable_overrides` and `slot_overrides` maps, including short titles and answers.
+
 Tool names, paths, titles, search queries, tags, frontmatter field names, and structural arguments remain visible. These metadata can be sensitive even when note-body arguments and frontmatter values are redacted.
 
 `vault_cli` and `vault_cli_help` record the command, parameter names, and flags instead of raw arguments. Parameter values are omitted. Refusal messages may name a path, command ID, or parameter name.
