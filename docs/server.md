@@ -165,7 +165,7 @@ The MCP transport is stateless. Each request creates a fresh `McpServer` and tra
 
 Server settings limit the permissions a connection can receive. The approval choices can only narrow those permissions. See [connection permissions](configuration.md#choosing-what-each-connection-can-do) for reapproval and older-token behavior.
 
-Tokens persist in `TOKEN_STORE_PATH` and expire after 30 days. Browser-origin checks apply before MCP requests are handled. OAuth and discovery endpoints retain the SDK's CORS behavior. See [browser origins](configuration.md#browser-origins-cors).
+Tokens persist in `TOKEN_STORE_PATH` as SHA-256 hashes and expire after 30 days. Browser-origin checks apply before MCP requests are handled. OAuth and discovery endpoints retain the SDK's CORS behavior. See [browser origins](configuration.md#browser-origins-cors).
 
 ## Dependency updates
 

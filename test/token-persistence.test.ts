@@ -1,5 +1,5 @@
 // ABOUTME: Pins token persistence across a real process restart — issuing a token writes it to the
-// configured store file, and a freshly started process reads that store and honors the token. Uses
+// configured store file as a SHA-256 hash, and a freshly started process reads that store and honors the token. Uses
 // two child processes of the actual server entry so the restart is genuine, driven entirely over HTTP.
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { spawn, type ChildProcess } from 'child_process';
@@ -131,8 +131,10 @@ describe('token persistence across a restart', () => {
     try {
       token = await mintToken(`http://127.0.0.1:${port1}`);
       const store = JSON.parse(await readFile(storePath, 'utf-8')) as Record<string, number>;
-      expect(Object.keys(store)).toContain(token);
-      expect(store[token]).toBeGreaterThan(Date.now());
+      const tokenHash = createHash('sha256').update(token).digest('hex');
+      expect(Object.keys(store)).toContain(tokenHash);
+      expect(store[tokenHash]).toBeGreaterThan(Date.now());
+      expect(Object.keys(store)).not.toContain(token);
     } finally {
       await stopServer(s1);
     }
