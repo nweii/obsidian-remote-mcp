@@ -30,7 +30,7 @@
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^22.0.0",
     "oxlint": "1.89.0",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   },
   "overrides": {
     "body-parser": "1.20.9",
